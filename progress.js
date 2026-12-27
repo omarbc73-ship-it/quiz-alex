@@ -24,6 +24,15 @@
     catch { return false; }
   }
 
+  function localButton(label, handler, parent) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.onclick = handler;
+    parent.append(button);
+    return button;
+  }
+
   function addReview(question) {
     const data = readData();
     const prompt = String(question[2] || "");
@@ -117,7 +126,7 @@
       const summary = el("summary", item.subject + " · " + item.count + (item.count === 1 ? " errore" : " errori"), card);
       summary.style.color = "#5dff9a";
       el("p", item.prompt, card);
-      btn("Mostra risposta", () => {
+      localButton("Mostra risposta", () => {
         const old = card.querySelector(".review-answer");
         if (old) { old.remove(); return; }
         const answer = el("div", "", card);
@@ -125,13 +134,13 @@
         answer.style.cssText = "border-left:3px solid #5dff9a;padding-left:12px;margin:12px 0";
         el("p", "Risposta corretta: " + (item.truth === "V" ? "VERO" : "FALSO") + ". " + item.hint, answer);
         if (item.explanation) el("p", item.explanation, answer);
-        btn("Segna come ripassata", () => {
+        localButton("Segna come ripassata", () => {
           const latest = readData();
           latest.review = latest.review.filter(entry => entry.prompt !== item.prompt);
           saveData(latest);
           showReview();
-        });
-      });
+        }, answer);
+      }, card);
     });
     btn("Statistiche", showStats);
   }
