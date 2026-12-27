@@ -71,14 +71,14 @@
   done = function(expired, eliminated) {
     if (!sessionSaved && Array.isArray(s) && s.length) {
       sessionSaved = true;
-      const mistakesOrMissed = eliminated
-        ? err.length
-        : err.length + s.length - i;
-      const correct = Math.max(0, s.length - mistakesOrMissed);
-      const accuracy = Math.round(correct / s.length * 100);
+      // Count only questions actually reached; on elimination the current
+      // question is also an attempt, even though the user does not advance.
+      const attempted = Math.min(s.length, i + (eliminated ? 1 : 0));
+      const correct = Math.max(0, attempted - err.length);
+      const accuracy = attempted ? Math.round(correct / attempted * 100) : 0;
       const data = readData();
       data.sessions += 1;
-      data.answered += s.length;
+      data.answered += attempted;
       data.best = Math.max(data.best, accuracy);
       saveData(data);
     }
