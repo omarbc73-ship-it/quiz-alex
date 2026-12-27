@@ -1,5 +1,5 @@
 // Quiz Alex PWA — cache versioned for reliable updates and offline use.
-const CACHE = "quiz-alex-v7";
+const CACHE = "quiz-alex-v8";
 const CORE = [
   "./",
   "./index.html",
@@ -34,7 +34,6 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigations try the network first, then use the saved app shell.
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
@@ -52,7 +51,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Other local resources use cache-first and refresh the cache on a miss.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
