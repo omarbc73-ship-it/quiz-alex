@@ -131,7 +131,7 @@
           saveData(latest);
           showReview();
         });
-      }).style.marginTop = "8px";
+      });
     });
     btn("Statistiche", showStats);
   }
