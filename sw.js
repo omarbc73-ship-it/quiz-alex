@@ -1,5 +1,5 @@
 // Quiz Alex PWA — cache versioned for reliable updates and offline use.
-const CACHE = "quiz-alex-v8";
+const CACHE = "quiz-alex-v9";
 const CORE = [
   "./",
   "./index.html",
